@@ -1,0 +1,15 @@
+# Raw source archives & reference media (kept locally, excluded from GitHub)
+*.zip
+*.mp4
+3d 1.png
+e1.png
+e2.png
+k1.png
+k2.png
+k3.png
+k4.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

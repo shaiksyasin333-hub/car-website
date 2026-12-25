@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELTRIX — Electric Grand Tourers</title>
+  <meta name="description" content="VELTRIX is a fictional electric car brand built for the dark: minimal, precise, and powered by a single line of light." />
+  <meta name="theme-color" content="#07080A" />
+
+  <!-- Google Fonts: Archivo (expanded variable width), Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300;100..125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Film-grain noise overlay (drawn once to offscreen canvas, shifted ~8x/sec) -->
+  <div class="grain" id="grain" aria-hidden="true"></div>
+
+  <!-- Custom Cursor ("The Headlight", desktop pointer: fine only) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__ring"></span>
+    <span class="cursor__dot"></span>
+    <span class="cursor__label" id="cursor-label"></span>
+  </div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading VELTRIX experience">
+    <div class="preloader__inner">
+      <div class="preloader__wordmark display-wordmark">VELTRIX</div>
+      <div class="preloader__track" aria-hidden="true">
+        <div class="preloader__bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader__meta mono">
+        <span id="preloader-label">INITIALIZING</span>
+        <span id="preloader-percent">000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation (fixed, transparent, mix-blend-mode: difference) -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#hero" data-cursor="VIEW" aria-label="VELTRIX Home">VELTRIX</a>
+    <nav class="nav__links" aria-label="Primary navigation">
+      <a href="#lineup" class="nav__link mono" data-cursor="VIEW">Models</a>
+      <a href="#dismantle" class="nav__link mono" data-cursor="VIEW">Technology</a>
+      <a href="#reserve" class="nav__link mono" data-cursor="RESERVE">Reserve</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================
+         SECTION 1 — HERO (pinned scroll-scrubbed sequence)
+         =================================================================== -->
+    <section class="hero" id="hero" aria-label="VELTRIX GT-E showcase">
+      <div class="stage hero__stage" id="hero-stage">
+        <canvas class="stage__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reduced-motion static fallback (hidden unless prefers-reduced-motion) -->
+        <div class="reduced-gallery" id="hero-reduced" aria-hidden="true"></div>
+
+        <!-- Left-edge HUD -->
+        <aside class="hero-hud mono" aria-hidden="true">
+          <div class="hero-hud__chapter">
+            <span class="hero-hud__tick"></span>
+            <span id="hud-chapter">01/04</span>
+          </div>
+          <div class="hero-hud__metrics">
+            <div class="hero-hud__metric">
+              <span class="hero-hud__key">SPD</span>
+              <span class="hero-hud__val" id="hud-speed">000</span>
+              <span class="hero-hud__unit">KM/H</span>
+            </div>
+            <div class="hero-hud__metric">
+              <span class="hero-hud__key">DST</span>
+              <span class="hero-hud__val" id="hud-distance">0.0</span>
+              <span class="hero-hud__unit">KM</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Text chapters placed strictly in empty upper sky -->
+        <div class="hero-chapters">
+          <!-- 0–12% -->
+          <div class="hero-chapter hero-chapter--intro is-visible" data-chapter="chapter-1">
+            <h1 class="display-title reveal-lines">
+              <span class="line-mask"><span class="line-inner">VELTRIX</span></span>
+            </h1>
+            <p class="hero-chapter__sub reveal-lines">
+              <span class="line-mask"><span class="line-inner">The city is asleep.</span></span>
+            </p>
+            <div class="scroll-hint mono">
+              <span class="scroll-hint__label">SCROLL TO WAKE IT</span>
+              <span class="scroll-hint__line" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- 22–40% -->
+          <div class="hero-chapter" data-chapter="chapter-2">
+            <h2 class="display-title display-title--chapter reveal-lines">
+              <span class="line-mask"><span class="line-inner">It doesn’t need</span></span>
+              <span class="line-mask"><span class="line-inner">the city’s light.</span></span>
+            </h2>
+          </div>
+
+          <!-- 50–68% -->
+          <div class="hero-chapter" data-chapter="chapter-3">
+            <h2 class="display-title display-title--chapter reveal-lines">
+              <span class="line-mask"><span class="line-inner">It brings its own.</span></span>
+            </h2>
+          </div>
+
+          <!-- 80–100% -->
+          <div class="hero-chapter hero-chapter--final" data-chapter="chapter-4">
+            <h2 class="display-title reveal-lines">
+              <span class="line-mask"><span class="line-inner">GT-E</span></span>
+            </h2>
+            <p class="hero-specs mono">0–100 KM/H 3.1S · 640 KM RANGE · DUAL MOTOR</p>
+            <a class="text-link mono" href="#lineup" data-cursor="VIEW">Discover the GT-E</a>
+          </div>
+        </div>
+
+        <!-- 1px xenon progress line at bottom of pinned section -->
+        <div class="stage__progress" aria-hidden="true">
+          <div class="stage__progress-fill" id="hero-progress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2 — STATEMENT (not pinned, 100vh)
+         =================================================================== -->
+    <section class="statement" id="engineering" aria-labelledby="statement-heading">
+      <div class="statement__inner">
+        <p class="eyebrow mono">02 — ENGINEERING</p>
+        <h2 class="display-statement" id="statement-heading" data-word-reveal>
+          Every part was designed to disappear into one line of light.
+        </h2>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3 — DISMANTLE (pinned scroll-scrubbed sequence)
+         =================================================================== -->
+    <section class="dismantle" id="dismantle" aria-labelledby="dismantle-heading">
+      <div class="stage dismantle__stage" id="dismantle-stage">
+        <canvas class="stage__canvas" id="dismantle-canvas" aria-hidden="true"></canvas>
+
+        <!-- Reduced-motion static fallback -->
+        <div class="reduced-gallery reduced-gallery--dismantle" id="dismantle-reduced" aria-hidden="true"></div>
+
+        <div class="dismantle__header">
+          <h2 class="display-title display-title--section reveal-lines" id="dismantle-heading" data-observe-reveal>
+            <span class="line-mask"><span class="line-inner">Look closer.</span></span>
+          </h2>
+        </div>
+
+        <!-- Dynamic SVG hairline connectors + positioned callout labels -->
+        <div class="callouts" id="dismantle-callouts" aria-label="Technical component callouts">
+          <svg class="callouts__svg" id="callouts-svg" aria-hidden="true"></svg>
+          <div class="callouts__items" id="callouts-items"></div>
+        </div>
+
+        <!-- 1px xenon progress line -->
+        <div class="stage__progress" aria-hidden="true">
+          <div class="stage__progress-fill" id="dismantle-progress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4 — LINEUP (hover accordion, not pinned, 100vh)
+         =================================================================== -->
+    <section class="lineup" id="lineup" aria-labelledby="lineup-heading">
+      <div class="lineup__header">
+        <p class="eyebrow mono">03 — THE LINEUP</p>
+        <h2 class="display-title display-title--section reveal-lines" id="lineup-heading" data-observe-reveal>
+          <span class="line-mask"><span class="line-inner">Five ways to drive the night.</span></span>
+        </h2>
+      </div>
+
+      <div class="lineup__track" id="lineup-track" role="region" aria-label="VELTRIX vehicle lineup">
+        <!-- Slides rendered dynamically from VELTRIX_CONFIG.lineup.models -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5 — RESERVE (100vh)
+         =================================================================== -->
+    <section class="reserve" id="reserve" aria-labelledby="reserve-heading">
+      <div class="reserve__inner">
+        <h2 class="display-title reveal-lines" id="reserve-heading" data-observe-reveal>
+          <span class="line-mask"><span class="line-inner">Drive the night.</span></span>
+        </h2>
+        <p class="reserve__copy">
+          Private build slots for the first production run open by invitation. Register your place in silence.
+        </p>
+        <button
+          type="button"
+          class="btn-xenon mono"
+          id="open-reserve-btn"
+          data-cursor="RESERVE"
+        >
+          <span class="btn-xenon__tick" aria-hidden="true"></span>
+          <span>RESERVE YOUR VELTRIX</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Reservation / Configuration Sheet (flat solid black, hairline only) -->
+  <div class="sheet" id="reserve-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet__backdrop" id="sheet-backdrop"></div>
+    <div class="sheet__panel" role="document">
+      <div class="sheet__head">
+        <span class="eyebrow mono" id="sheet-eyebrow">PRIVATE ALLOCATION</span>
+        <button type="button" class="sheet__close mono" id="sheet-close" data-cursor="VIEW" aria-label="Close reservation panel">CLOSE ×</button>
+      </div>
+      <h2 class="sheet__title display-title display-title--section" id="sheet-title">Configure &amp; Reserve</h2>
+      <form class="sheet__form" id="reserve-form" novalidate>
+        <div class="sheet__field">
+          <label class="mono" for="reserve-model">MODEL</label>
+          <select id="reserve-model" name="model"></select>
+        </div>
+        <div class="sheet__field">
+          <span class="mono">EXTERIOR FINISH</span>
+          <div class="sheet__swatches" id="sheet-swatches"></div>
+          <span class="sheet__finish-name mono" id="sheet-finish-name"></span>
+        </div>
+        <div class="sheet__field">
+          <label class="mono" for="reserve-email">EMAIL</label>
+          <input id="reserve-email" name="email" type="email" placeholder="driver@domain.com" autocomplete="email" required />
+        </div>
+        <button type="submit" class="btn-xenon mono" data-cursor="RESERVE">
+          <span class="btn-xenon__tick" aria-hidden="true"></span>
+          <span>REQUEST ALLOCATION</span>
+        </button>
+        <p class="sheet__status mono" id="sheet-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand display-wordmark">VELTRIX</div>
+      <div class="footer__cols">
+        <div class="footer__col mono">
+          <a href="#lineup" data-cursor="VIEW">GT-E</a>
+          <a href="#lineup" data-cursor="VIEW">S</a>
+          <a href="#lineup" data-cursor="VIEW">X</a>
+          <a href="#lineup" data-cursor="VIEW">R</a>
+          <a href="#lineup" data-cursor="VIEW">ONE</a>
+        </div>
+        <div class="footer__col mono">
+          <a href="#engineering" data-cursor="VIEW">Engineering</a>
+          <a href="#dismantle" data-cursor="VIEW">Architecture</a>
+          <a href="#reserve" data-cursor="RESERVE">Allocation</a>
+          <a href="#hero" data-cursor="VIEW">Overview</a>
+        </div>
+        <div class="footer__col mono">
+          <a href="#reserve" data-cursor="VIEW">Showrooms</a>
+          <a href="#reserve" data-cursor="VIEW">Press</a>
+          <a href="#reserve" data-cursor="VIEW">Privacy</a>
+          <a href="#reserve" data-cursor="VIEW">Legal</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom mono">
+      <span>© 2026 VELTRIX (FICTIONAL BRAND)</span>
+      <span>BUILT IN SILENCE</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
